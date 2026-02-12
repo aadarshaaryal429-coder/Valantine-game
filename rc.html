@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Penguin 🐧❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at top, #ff7eb3, #8e2de2 60%);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .glow-bg{
+    position:fixed; inset:0;
+    background: linear-gradient(120deg, rgba(255,94,160,.35), rgba(142,45,226,.35));
+    animation: bgMove 10s ease-in-out infinite alternate;
+    z-index:-1;
+  }
+  @keyframes bgMove{
+    0%{filter:hue-rotate(0deg)}
+    100%{filter:hue-rotate(25deg)}
+  }
+
+  .card{
+    max-width:92%;
+    width:520px;
+    background: rgba(0,0,0,0.55);
+    padding:28px 26px 30px;
+    border-radius:22px;
+    text-align:center;
+    box-shadow: 0 0 30px rgba(255,0,128,.7);
+    backdrop-filter: blur(4px);
+    animation: popIn .8s ease;
+  }
+  @keyframes popIn{
+    from{opacity:0; transform: scale(.9) translateY(20px)}
+    to{opacity:1; transform: scale(1) translateY(0)}
+  }
+
+  h1{margin-bottom:12px; text-shadow:0 0 18px hotpink;}
+  p{font-size:1.15rem; line-height:1.6; margin:14px 0 18px;}
+
+  .btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  button{
+    padding:12px 26px;
+    border:none; border-radius:999px;
+    font-size:1rem; cursor:pointer; color:#fff;
+    background: linear-gradient(45deg, #ff007f, #ff8c00);
+    box-shadow: 0 0 14px hotpink;
+    transition:.2s transform, .2s box-shadow, .2s filter;
+  }
+  button:hover{transform: translateY(-2px) scale(1.04); box-shadow:0 0 22px hotpink; filter:brightness(1.1)}
+
+  .heart{
+    position:fixed; bottom:-30px;
+    font-size:22px; pointer-events:none;
+    animation: float 5.5s linear forwards;
+    filter: drop-shadow(0 0 6px rgba(255,105,180,.7));
+  }
+  @keyframes float{
+    0%{transform: translateY(0) scale(.9); opacity:0}
+    10%{opacity:1}
+    100%{transform: translateY(-110vh) scale(1.5); opacity:0}
+  }
+
+  .sticker{
+    position:fixed; font-size:42px; cursor:pointer;
+    animation: bob 2.2s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,.35));
+  }
+  @keyframes bob{ from{transform:translateY(0)} to{transform:translateY(-8px) rotate(6deg)} }
+
+  .music{
+    position:fixed; right:14px; bottom:14px;
+    background: rgba(0,0,0,.55);
+    padding:10px 12px; border-radius:999px;
+    box-shadow:0 0 14px hotpink;
+    font-size:.9rem;
+  }
+  .music button{padding:8px 12px; font-size:.85rem}
+
+  .final h1{font-size:2rem}
+  .final .big{font-size:1.4rem}
+</style>
+</head>
+<body>
+<div class="glow-bg"></div>
+
+<div class="card" id="card">
+  <h1>Hey My Penguin 🐧❤️</h1>
+  <p id="question">Ready for a tiny love game? Don’t skip 😏</p>
+  <div class="btns">
+    <button onclick="yes()">YES 😚</button>
+    <button onclick="no()">NO 🙈</button>
+  </div>
+</div>
+
+<!-- Cute stickers -->
+<div class="sticker" style="left:10%; top:18%" onclick="pop(this)">🐧</div>
+<div class="sticker" style="right:12%; top:20%" onclick="pop(this)">🌷</div>
+<div class="sticker" style="left:14%; bottom:18%" onclick="pop(this)">🍕</div>
+<div class="sticker" style="right:10%; bottom:16%" onclick="pop(this)">💘</div>
+
+<!-- Music (tap to play) -->
+<div class="music">
+  <button id="musicBtn" onclick="toggleMusic()">▶ Play music</button>
+  <audio id="bgm" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+  const questions = [
+    "Do you remember 19 January 2026, Monday? 💖",
+    "Will you keep wearing navy blue, blue, grey, white & maroon just to make me weak? 😳",
+    "Can I gift you pink tulips 🌷 & white lilies 🤍 forever?",
+    "Will you share your Snickers 🍫 & Kinder Joy 🍬 with me?",
+    "Pizza 🍕 dates even when we’re far apart?",
+    "Can I be your safe place on bad days? 🫂",
+    "Ready for the last one? Don’t be shy 😏"
+  ];
+  let index = 0;
+
+  function yes(){
+    if(index < questions.length - 1){
+      index++;
+      document.getElementById("question").innerText = questions[index];
+      burstHearts(10);
+    } else {
+      finalScene();
+    }
+  }
+  function no(){
+    alert("No option is disabled for my Penguin 😤❤️ Try YES!");
+  }
+
+  function finalScene(){
+    document.getElementById("card").classList.add('final');
+    document.getElementById("card").innerHTML = `
+      <h1>One last question… 💍🔥</h1>
+      <p class="big">
+        I don’t want just one Valentine with you.<br>
+        I want every Monday, every silly fight, every laugh,<br>
+        every pizza night 🍕 and every hug 🫂 with you.
+      </p>
+      <p class="big"><b>Will you be my Valentine today… and forever? ❤️</b></p>
+      <div class="btns">
+        <button onclick="forever()">YES FOREVER 😭❤️</button>
+        <button onclick="no()">NO 🙈</button>
+      </div>
+    `;
+    burstHearts(18);
+  }
+
+  function forever(){
+    document.getElementById("card").innerHTML = `
+      <h1>She said YES 😭❤️</h1>
+      <p class="big">My Penguin, you just made my heart yours — always.</p>
+      <p>Happy Valentine’s Day 💖</p>
+    `;
+    setInterval(()=>burstHearts(12), 700);
+  }
+
+  function burstHearts(n){
+    for(let i=0;i<n;i++){
+      const h = document.createElement('div');
+      h.className='heart';
+      h.textContent = Math.random()>.5 ? '❤️' : '✨';
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.animationDuration = (4 + Math.random()*3) + 's';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 7000);
+    }
+  }
+
+  function pop(el){
+    const old = el.textContent;
+    el.textContent = '💥';
+    setTimeout(()=> el.textContent = '✨', 300);
+    setTimeout(()=> el.textContent = old, 900);
+  }
+
+  function toggleMusic(){
+    const audio = document.getElementById('bgm');
+    const btn = document.getElementById('musicBtn');
+    if(audio.paused){
+      audio.play();
+      btn.textContent = '⏸ Pause music';
+    } else {
+      audio.pause();
+      btn.textContent = '▶ Play music';
+    }
+  }
+</script>
+</body>
+</html>
